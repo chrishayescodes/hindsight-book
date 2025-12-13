@@ -62,7 +62,130 @@ A fair challenge. Hindsight isn't trying to render frames or simulate physics. I
 
 ---
 
-## 2.3 Force The Right Thing
+## 2.3 Enterprise Is Different
+
+Programming language criticism often comes from outside the enterprise domain. And much of it is valid—in its context.
+
+Game developers criticize OOP for virtual dispatch overhead and cache-hostile memory layouts. They're right. When you're rendering 60 frames per second, indirection costs matter. Every abstraction is latency.
+
+Systems programmers criticize garbage collection for unpredictable pauses. They're right. When you're handling hardware interrupts, you can't wait for a collector to finish.
+
+Functional programming advocates criticize mutable state for making programs hard to reason about. They're right. When data can change anywhere, correctness becomes difficult to prove.
+
+But notice what's happening: each criticism comes from a domain with specific constraints, and each proposed solution optimizes for those constraints.
+
+Enterprise web development has different constraints.
+
+---
+
+### The Actual Bottlenecks
+
+In enterprise software, the slow part is almost never the CPU.
+
+| What developers worry about | What actually matters |
+|-----------------------------|----------------------|
+| Loop performance | Database query that returns 10,000 rows |
+| Memory allocation | Network call to third-party API (200ms) |
+| Virtual dispatch overhead | Human trying to understand nested conditionals at 3am |
+| Garbage collection pauses | New developer onboarding to unfamiliar codebase |
+
+The performance-critical code path in most enterprise apps is: browser → server → database → external service → back. Each hop is measured in milliseconds. The in-memory business logic between hops is measured in microseconds.
+
+Optimizing the microseconds while ignoring the milliseconds is exactly backwards.
+
+---
+
+### The Actual Pain
+
+What enterprise developers actually struggle with:
+
+**Stringly-typed configuration.** Environment variables, connection strings, feature flags—all strings until they explode at runtime. "The config key was misspelled" shouldn't be a production incident.
+
+**Boundary chaos.** HTTP request comes in as untyped JSON. Database returns untyped rows. File system returns untyped bytes. Every boundary is a place where assumptions meet reality.
+
+**Domain modeling friction.** The business expert says "an order can be draft, submitted, or shipped." The code has a status enum and seven nullable fields. The gap between description and implementation breeds bugs.
+
+**State machine violations.** "How did we get a shipped order without a tracking number?" Because the code allowed it. Because nothing enforced the valid transitions.
+
+**Long-lived codebases.** The code written today will be maintained for years by people who didn't write it. Clever optimizations become maintenance nightmares. Implicit knowledge becomes tribal knowledge becomes lost knowledge.
+
+These are the problems that cost enterprise teams time and money. These are the problems that cause 3am pages. These are the problems Hindsight takes seriously.
+
+---
+
+### The OOP Irony
+
+Object-oriented programming was invented for exactly this domain.
+
+Simula, the first object-oriented language, was created in the 1960s at the Norwegian Computing Center. The name literally means "Simulation Language." Kristen Nygaard needed to model complex real-world systems. He recruited Ole-Johan Dahl to help build a language that could represent entities, their properties, and their interactions.
+
+The original insight was correct: business software models domains. Orders, customers, invoices, shipments—these are entities with rules and relationships. A language that represents entities should help.
+
+What went wrong wasn't the insight. What went wrong was the implementation.
+
+**Inheritance hierarchies** that seemed elegant became fragile base class problems. **Mutable state** that seemed natural became race conditions and spooky action at distance. **Null references**—Tony Hoare's billion-dollar mistake—infected every object. **Exceptions** that seemed like a good way to handle errors became invisible control flow that nobody could follow.
+
+The enterprise domain needed modeling. OOP promised modeling. OOP delivered a different set of problems.
+
+---
+
+### Critics Miss The Context
+
+When a game developer says "OOP is bad," they mean: virtual dispatch hurts my frame rate, cache misses kill my performance, and I need predictable memory layouts. They're correct. For games.
+
+When a systems programmer says "garbage collection is bad," they mean: I can't have unpredictable pauses, I need deterministic resource cleanup, and I'm counting bytes. They're correct. For systems.
+
+When they then conclude "therefore OOP and GC are bad for everyone," they're making a category error. They're generalizing from their domain to all domains.
+
+Enterprise web development can tolerate GC pauses. A 10ms collection doesn't matter when the database query takes 50ms. What enterprise can't tolerate is null pointer exceptions in production, silent error swallowing, and business logic that nobody can understand.
+
+The solutions that serve games don't serve enterprise. The solutions that serve enterprise might not serve games. **This is fine.** Different domains have different constraints.
+
+Hindsight accepts this. It's not trying to be a game engine language. It's not trying to be an operating system language. It's trying to be good at one thing: enterprise web development with correct, maintainable business logic.
+
+---
+
+### A Rob Pike / Go community perspective might push back:
+
+> "You're overcomplicating this. Go doesn't have union types, doesn't have generics (until recently), doesn't have pattern matching. And Go runs half the internet's infrastructure. Simple tools, simple code. Your 'enterprise problems' are solved by discipline, not language features."
+
+A fair point that deserves engagement.
+
+Go's simplicity is genuine, and its success is undeniable. The language proves that fewer features can mean faster onboarding, easier tooling, and more predictable codebases.
+
+But Go's success is concentrated in a specific niche: backend services, infrastructure, DevOps tooling. It excels at "take bytes from here, do something, put bytes there." The services are often stateless or nearly so. The request comes in, gets processed, goes out.
+
+Enterprise business logic is different. It's stateful. It's rule-heavy. It has domain concepts that don't map cleanly to "take bytes, process, emit bytes." An insurance policy isn't a request/response—it's a long-lived entity with dozens of states, hundreds of rules, and years of history.
+
+Go's answer to "this order can be draft, submitted, paid, shipped, or cancelled, and each state has different fields" is: a struct with fields for all states, some of which are nil depending on current state, with runtime checks to ensure you don't access the wrong ones.
+
+That's exactly the problem Hindsight is trying to solve.
+
+Perhaps Go's discipline is sufficient. Perhaps the runtime checks are fine. Perhaps the nil fields are manageable. Enterprise developers have been managing them for decades. But "manageable" isn't "solved." The bugs still happen. The 3am pages still come.
+
+Whether Hindsight's approach is better remains to be seen. But the problem it's addressing is real, even if Go's community has learned to live with it.
+
+---
+
+### Sidebar: Simula's Ghost
+
+It's worth sitting with the irony.
+
+Simula was created in 1962. Object-oriented programming spread from there to Smalltalk, to C++, to Java, to C#, to every enterprise codebase in existence. The paradigm won. It became the default way to build business software.
+
+And yet, fifty years later, enterprise developers are still struggling with the same problems: null pointers, invalid state, unhandled errors, incomprehensible business logic. The paradigm that was supposed to make domain modeling natural somehow made it bureaucratic instead.
+
+What happened?
+
+One possibility: the original insight was wrong. Domain modeling through objects was never the right approach. Functional programming advocates make this case—data and functions should be separate, not bundled.
+
+Another possibility: the insight was right, but the implementation accumulated mistakes. Null was added for convenience. Exceptions were added because error handling is annoying. Inheritance was added because code reuse seemed valuable. Mutation was the default because immutability seemed expensive. Each decision made sense locally. Together, they undermined the original vision.
+
+Hindsight takes the second view. The insight—that business software benefits from explicit domain modeling—seems correct. The implementation—OOP as it actually exists—seems flawed.
+
+What would it look like to take the insight seriously while avoiding the implementation mistakes? That's the exploration.
+
+---
 
 Hindsight's design principle: **Don't allow, then discourage. Just don't allow.**
 
@@ -92,7 +215,7 @@ Whether this is empowering or patronizing depends on one's faith in developer di
 
 ---
 
-## 2.4 No "V2 Will Fix It"
+## 2.5 No "V2 Will Fix It"
 
 Most languages ship with known warts, promising fixes in future versions. This creates:
 
@@ -135,7 +258,7 @@ The information exists. The question is whether it will be used.
 
 ---
 
-## 2.5 The Book Before The Language
+## 2.6 The Book Before The Language
 
 Hindsight inverts the typical process.
 
@@ -205,7 +328,7 @@ That's true. The book is a bet—that thinking hard enough, with the benefit of 
 
 ---
 
-## 2.6 Helping vs Hiding
+## 2.7 Helping vs Hiding
 
 The history of programming is a history of abstraction:
 
@@ -248,31 +371,17 @@ Reusable patterns             What can go wrong
 
 A fair challenge, but it deserves a nuanced answer.
 
-Many of Hindsight's concepts aren't new. They're borrowed:
+Rich Hickey's "Simple Made Easy" draws a distinction that Hindsight embraces: simple means "not compound" (one fold, not many), while easy means "near at hand" (familiar, convenient). They're orthogonal. Something can be simple but hard, or complex but easy.
 
-| Concept | Origin | Battle-tested? |
-|---------|--------|----------------|
-| Union types | ML, Haskell, TypeScript | Decades of use |
-| Immutability by default | Functional programming | Decades of use |
-| Pattern matching | ML, Erlang, Rust | Decades of use |
-| Errors as values | Go, Rust, functional languages | Decades of use |
-| Option types instead of null | ML, Haskell, Rust, Swift | Decades of use |
+Hindsight's response: the concepts in Hindsight aren't additional—they're *exposed*. Overflow exists in every language; Hindsight surfaces it. Failure exists in every function that can fail; Hindsight makes it visible. The concepts were always there. They were hidden. Hiding them made things easy. It didn't make them simple.
 
-These aren't experiments. They're established ideas being combined.
+The number of concepts a developer must hold isn't the count of syntax constructs. It's the count of things that can affect program behavior. By that measure, Hindsight might have *fewer* concepts than JavaScript, where type coercion rules, implicit this binding, prototype chains, and callback semantics all lurk invisibly.
 
-Some concepts *are* novel—or at least less proven:
-
-| Concept | Status |
-|---------|--------|
-| Named types with `where` constraints | Reasoning exists, but limited real-world validation |
-| Construction-as-validation | Logical extension of parse-don't-validate, but taken further |
-| Typed DSL boundaries | Sketched, not proven at scale |
-
-For the novel concepts, there's reasoning—explored throughout this book—but not proof. The distinction matters: borrowing battle-tested ideas is different from inventing new ones. Hindsight tries to do more of the former than the latter.
+But this is a hypothesis, not a proof. Whether Hindsight achieves actual simplicity or merely pedantic verbosity is a question the implementation will answer.
 
 ---
 
-## 2.7 Constraints Are Features
+## 2.8 Constraints as Features
 
 What a language **can't** do is what protects its users.
 
@@ -286,6 +395,88 @@ What a language **can't** do is what protects its users.
 | Immutable by default | Untracked mutation |
 
 These aren't limitations. They're protections.
+
+But the principle runs deeper than a list of removed features. Constraints do things that freedom cannot.
+
+---
+
+### Freedom Is Silent. Constraints Communicate.
+
+When everything is possible, nothing is signaled.
+
+A `sealed` class tells you something: this was designed to be final. A `readonly` field tells you something: this was not meant to change. An immutable data structure tells you something: you can share this without copying.
+
+Freedom tells you nothing. When a class can be inherited, you don't know if it was *designed* for inheritance or if the author just didn't bother to seal it. When a variable can be mutated, you don't know if mutation was intended or merely not prevented.
+
+Constraints are a form of documentation that compiles.
+
+---
+
+### Constraints Eliminate Decision Fatigue
+
+Every degree of freedom is a decision to make.
+
+If you can inherit, you spend twenty minutes debating whether you should. If the language doesn't allow inheritance, the decision is already made. Move on.
+
+Go's "no generics" (until recently) meant people wrote straightforward code instead of architecting elaborate type hierarchies. Sometimes they wrote more code. But they spent less time *thinking* about the code.
+
+When there's one way to branch, every branch looks the same. When there's one way to loop, every loop looks the same. The cognitive overhead of "which construct should I use here?" vanishes.
+
+This is why Hindsight has `match` but not `if/else`. Not because `if/else` is bad—it's perfectly fine. But having both means choosing between them. Having one means not choosing.
+
+---
+
+### Constraints Compound Into Guarantees
+
+Individual constraints feel like annoyances. Combined constraints become superpowers.
+
+If all fields are immutable and all methods are pure, suddenly you can reason about your program in ways that are impossible otherwise. Thread safety becomes free. Results become cacheable. Refactoring becomes safe. The individual constraints were restrictions. Their combination is liberation.
+
+Consider:
+
+```
+Non-null + validated = correct
+Immutable + pure = thread-safe  
+Explicit errors + required handling = no surprises
+```
+
+Each constraint alone is an inconvenience. Together, they form guarantees that would require enormous discipline (and enormous testing) to achieve in a permissive language.
+
+---
+
+### Every Degree of Freedom Is an Axis of Failure
+
+If a reference can be null, you need null checks. If a class can be subclassed, you need to consider Liskov substitution violations. If a field can be mutated, you need to think about race conditions.
+
+Every capability is a responsibility. Every permission is a potential bug.
+
+This is why "what you can't do" matters as much as "what you can do." The surface area of failure shrinks with each constraint.
+
+---
+
+### Sidebar: The Paradox of Constraint
+
+There's a counterintuitive observation in creative fields: the most expressive work often emerges from the most constrained forms.
+
+Haiku's seventeen syllables produce poetry that sprawling free verse rarely achieves. The sonnet's fourteen lines and rigid rhyme scheme have survived five centuries while freer forms have come and gone. Twitter's character limits produced a distinctive voice; when the limits loosened, the voice diffused.
+
+The same pattern appears in programming.
+
+Haskell forces purity, and people write remarkably elegant solutions. Rust forces ownership, and memory bugs vanish. Go forces simplicity, and programs become readable. The languages that constrain most severely often produce code that feels most effortless.
+
+Why might this be?
+
+One hypothesis: constraints focus creativity. When everything is possible, energy dissipates into choices. When only certain things are possible, energy concentrates into solutions.
+
+Another hypothesis: constraints force elegance. The easy path is blocked, so you find the right path. Without the block, you'd take the easy path and live with the debt.
+
+A third hypothesis: constraints create shared vocabulary. When everyone uses the same patterns (because they must), code becomes legible across teams, across projects, across years.
+
+Perhaps all three are true. Perhaps none are.
+
+What's observable is this: the most *expressive* programs often come from the most *constrained* languages. The freedom to do anything frequently produces the discipline to do nothing well.
+
+It's almost theological in a way—the idea that true freedom is found within proper boundaries rather than in their absence.
 
 ---
 
@@ -311,7 +502,7 @@ That said, there's no reason safety and performance should conflict. Most of Hin
 
 ---
 
-## 2.8 Tools Indicate Gaps
+## 2.9 Tools Indicate Gaps
 
 When an ecosystem requires a tool, it often signals something the language didn't address:
 
@@ -329,7 +520,33 @@ Hindsight explores that question. Whether it answers it well is a different matt
 
 ---
 
-## 2.9 Things Will Go Wrong
+## 2.10 Borrowing, Not Inventing
+
+Many of Hindsight's concepts aren't new. They're borrowed:
+
+| Concept | Origin | Battle-tested? |
+|---------|--------|----------------|
+| Union types | ML, Haskell, TypeScript | Decades of use |
+| Immutability by default | Functional programming | Decades of use |
+| Pattern matching | ML, Erlang, Rust | Decades of use |
+| Errors as values | Go, Rust, functional languages | Decades of use |
+| Option types instead of null | ML, Haskell, Rust, Swift | Decades of use |
+
+These aren't experiments. They're established ideas being combined.
+
+Some concepts *are* novel—or at least less proven:
+
+| Concept | Status |
+|---------|--------|
+| Named types with `where` constraints | Reasoning exists, but limited real-world validation |
+| Construction-as-validation | Logical extension of parse-don't-validate, but taken further |
+| Typed DSL boundaries | Sketched, not proven at scale |
+
+For the novel concepts, there's reasoning—explored throughout this book—but not proof. The distinction matters: borrowing battle-tested ideas is different from inventing new ones. Hindsight tries to do more of the former than the latter.
+
+---
+
+## 2.11 Things Will Go Wrong
 
 The language is named for learning from mistakes. That includes its own.
 
@@ -351,7 +568,7 @@ The framework is provided. Expertise comes from elsewhere.
 
 ---
 
-## 2.10 Commitments and Non-Commitments
+## 2.12 Commitments and Non-Commitments
 
 **What Hindsight commits to:**
 
@@ -373,7 +590,7 @@ The framework is provided. Expertise comes from elsewhere.
 
 ---
 
-## 2.11 Why Now?
+## 2.13 Why Now?
 
 Language design has historically required massive investment: years of compiler development, ecosystem building, documentation, tooling. Domain-specific languages were luxuries—interesting in academia, occasionally built by well-funded teams, but generally too expensive for most problems.
 

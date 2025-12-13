@@ -26,8 +26,21 @@ The first boundary teaches failure.
 If it can fail, the type says so.
 If it can't, the type proves it.
 
-Constraints are features.
-What you can't do protects you.
+Freedom is silent. Constraints communicate.
+What you can't do tells you something.
+What you can do tells you nothing.
+
+Constraints eliminate decision fatigue.
+One way to branch. One way to loop.
+The decision was made. Move on.
+
+Constraints compound into guarantees.
+Immutable plus pure equals thread-safe.
+Non-null plus validated equals correct.
+Individual limits become collective freedom.
+
+Every degree of freedom is an axis of failure.
+Fewer axes. Fewer bugs.
 
 Helping and hiding are not the same.
 Abstractions should elevate, not obscure.
@@ -59,6 +72,20 @@ Replace. Don't patch. Learn.
 
 Mastery of every domain is impossible.
 Provide tools. Welcome experts.
+
+Enterprise is different.
+Not games. Not kernels. Not science.
+Business logic. Domain rules. State machines.
+The problems are different. The solutions should be too.
+
+OOP was invented for simulation.
+Modeling the real world was the goal.
+The intent was right. The implementation failed.
+Hindsight inherits the intent.
+
+Critics from other domains see other problems.
+Their solutions solve their problems.
+Enterprise problems remain.
 
 Don't ship what isn't right.
 If wrong, start fresh.
@@ -110,7 +137,11 @@ Each line encodes a design decision. The chapters that follow explore what each 
 | Names mean something | [Chapter 4: Types](04-types.md) |
 | The direct path forces education | [Chapter 2: Philosophy](02-philosophy.md) |
 | If it can fail, the type says so | [Chapter 9: Errors & Faults](09-errors-and-faults.md) |
-| Constraints are features | [Chapter 2: Philosophy](02-philosophy.md) |
+| Freedom is silent. Constraints communicate. | [Chapter 2: Philosophy](02-philosophy.md) |
+| Constraints eliminate decision fatigue | [Chapter 2: Philosophy](02-philosophy.md) |
+| Constraints compound into guarantees | [Chapter 2: Philosophy](02-philosophy.md) |
+| Enterprise is different | [Chapter 2: Philosophy](02-philosophy.md) |
+| OOP was invented for simulation | [Chapter 2: Philosophy](02-philosophy.md) |
 | Helping and hiding are not the same | [Chapter 2: Philosophy](02-philosophy.md) |
 | Sugar is convenience, not concealment | [Chapter 5: Operators](05-operators.md) |
 | Boundaries force failure planning | [Chapter 10: Boundaries](10-boundaries.md) |
