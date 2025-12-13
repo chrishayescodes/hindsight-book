@@ -4,6 +4,24 @@
 
 ---
 
+Hindsight's position on variables borrows from Rust and functional programming: immutable by default, mutation when explicitly requested. This isn't novel—it's a deliberate adoption of patterns that have proven themselves elsewhere.
+
+This is what "hindsight" means in practice: not just learning from mistakes, but recognizing what worked. Rust got this right. So did ML, Haskell, and others in the functional tradition. When a pattern has a decade of production use proving its value, the hindsight move is adoption, not reinvention.
+
+What did Rust's decade of production use teach?
+
+- **Immutable by default catches bugs.** When mutation requires `mut`, every mutable binding becomes visible. Code reviewers can scan for `mut` and ask "why does this need to change?" The default forces justification.
+
+- **Explicit mutation communicates intent.** A function signature with `&mut` tells readers something important: this function changes things. Without that signal, readers must trace through implementation to understand what might be modified.
+
+- **The compiler becomes an ally.** Rust's borrow checker is famously strict—but developers who push through the learning curve report catching entire categories of bugs at compile time that would have been runtime mysteries in other languages.
+
+Hindsight doesn't adopt Rust's ownership model (that's for systems programming, not enterprise web development). But the lesson about mutability defaults transfers directly.
+
+What follows is how these ideas manifest in practice.
+
+---
+
 ## 3.1 Design Philosophy
 
 Immutability by default. Mutation when explicitly requested.
@@ -103,6 +121,20 @@ let maybeName = user?.name;  // String | None
 
 ---
 
+### Sidebar: The Billion-Dollar Mistake in Practice
+
+Tony Hoare called null his "billion-dollar mistake"—a feature he added to ALGOL in 1965 simply because it was easy to implement. Sixty years later, null pointer exceptions remain one of the most common sources of production bugs.
+
+This section is what "no null" looks like in practice. Not a philosophical stance, but actual syntax.
+
+The `String | None` union type forces the question: what happens when there's no value? The compiler won't allow the question to be ignored. Every code path that might produce absence must be handled—not by convention, not by code review, but by the type system itself.
+
+Is this more verbose than nullable types? Sometimes. The `match` expression requires more keystrokes than assuming a value exists.
+
+But the verbosity is the point. It makes absence visible. It forces the conversation about what should happen when data is missing. That conversation happens at write time, in the editor, with compiler feedback—not at runtime, in production, with customer impact.
+
+---
+
 ## 3.5 Shadowing Rules
 
 Shadowing is allowed — a new binding can reuse a name:
@@ -132,6 +164,18 @@ x = 6;       // Same x, different value
 ```
 
 Shadowing creates a new value. Mutation changes an existing value. They're different operations with different semantics.
+
+---
+
+### A Note on Shadowing Debates
+
+Some style guides prohibit shadowing, viewing it as confusing—"wait, which `x` are we talking about?" This is a reasonable concern.
+
+Hindsight allows shadowing because the alternative is often worse: inventing meaningless names (`x`, `x2`, `xParsed`, `xValidated`) that add noise without adding clarity. When a value is transformed and the old version is no longer needed, reusing the name can be cleaner than the proliferation of suffixes.
+
+The key distinction: shadowing preserves immutability. Each `let` creates a new binding. The old value isn't mutated; it's replaced. This is different from `let mut`, where the same binding holds different values over time.
+
+Whether this tradeoff is correct is a matter of taste. Hindsight's position: shadowing is allowed, but mutation requires `mut`.
 
 ---
 

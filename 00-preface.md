@@ -23,6 +23,10 @@ This is an exploration—a thought experiment about what a programming language 
 
 The name "Hindsight" reflects exactly that: the benefit of looking backward at decades of language design, production failures, 3am debugging sessions, and accumulated wisdom. The question being asked: **what if it were possible to start over?**
 
+The name might suggest criticism—looking back only at mistakes. But hindsight also reveals what worked. Rust's `mut` keyword that makes mutation visible. ML's pattern matching that eliminates entire categories of bugs. Haskell's type inference that reduces boilerplate without sacrificing safety. TypeScript's gradual typing that met developers where they were. These aren't failures to learn from; they're successes to adopt.
+
+Hindsight means learning from the past—both what went wrong and what went right.
+
 Whether these ideas hold together is unclear. Whether they're implementable. Whether they'd be usable at scale. This exploration does not come from compiler engineers or type theorists—it emerges from frustrations felt repeatedly in production systems, accompanied by wondering whether those frustrations were inevitable.
 
 Maybe they are. Maybe everything proposed here has been tried and failed for good reasons not yet understood. That's entirely possible.

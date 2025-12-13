@@ -4,6 +4,14 @@
 
 ---
 
+If Hindsight were to exist, it would have opinions. Strong ones.
+
+What follows is the language's manifesto—a compressed set of principles it claims to embody. These are Hindsight's words, not the book's. The voice is confident, even dogmatic. That's intentional; a manifesto that hedges isn't much of a manifesto.
+
+These principles emerged from examining decades of language design, production failures, and hard-won lessons. They are conclusions—possibly wrong, possibly naive, but conclusions nonetheless. The rest of this book explores the reasoning behind them. For now, meet the language as it imagines itself:
+
+---
+
 ```
 Names mean something.
 Not Address. USPostalAddress.
@@ -95,7 +103,7 @@ And tomorrow, more will be known.
 
 ## Reading The Zen
 
-Each line encodes a design decision. The chapters that follow explain each principle in depth.
+Each line encodes a design decision. The chapters that follow explore what each principle might mean in practice.
 
 | Principle | Chapter |
 |-----------|---------|
