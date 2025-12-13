@@ -19,15 +19,15 @@
 
 This is not a language specification.
 
-This is an exploration—a thought experiment about what a programming language *might* look like if the lessons of the past fifty years were taken seriously. The language described in these pages is fictional. It doesn't exist. Whether it *could* exist, in the form imagined here, remains an open question.
+This is an exploration—a thought experiment about what a programming language *might* look like if the lessons of the past fifty years were taken seriously. The language described in these pages is fictional. It does not exist. Whether it *could* exist, in the form imagined here, remains an open question.
 
 The name "Hindsight" reflects exactly that: the benefit of looking backward at decades of language design, production failures, 3am debugging sessions, and accumulated wisdom. The question being asked: **what if it were possible to start over?**
 
-The honest answer is: it's unclear whether these ideas hold together. Whether they're implementable. Whether they'd be usable at scale. This book doesn't come from compiler engineers or type theorists. It comes from practitioners who've felt certain frustrations repeatedly and wondered if they were inevitable.
+Whether these ideas hold together is unclear. Whether they're implementable. Whether they'd be usable at scale. This exploration does not come from compiler engineers or type theorists—it emerges from frustrations felt repeatedly in production systems, accompanied by wondering whether those frustrations were inevitable.
 
 Maybe they are. Maybe everything proposed here has been tried and failed for good reasons not yet understood. That's entirely possible.
 
-But it seemed worth writing down anyway.
+But it seemed worth writing down.
 
 ## An Inversion
 
@@ -39,38 +39,42 @@ This is the book before the language. The ideas before the implementation. The q
 
 That inversion is either profound or foolish. Probably both.
 
-The goal was to think through the *why* before getting lost in the *how*. To articulate principles before syntax consumed all the oxygen. To have the arguments—internally and hopefully with others—before anyone writes a line of compiler code.
+The intent: think through the *why* before getting lost in the *how*. Articulate principles before syntax consumes all the oxygen. Have the arguments—internally and with others—before anyone writes a line of compiler code.
 
 The risk is obvious: theory without practice is fantasy. A language that exists only on paper has solved nothing. The gap between "this seems like a good idea" and "this actually works" is vast, and many elegant ideas have died in that gap.
 
-That risk is accepted. This book is an invitation to explore the gap together.
+That risk accompanies the exploration.
 
-## Lessons That Keep Recurring
+## The Domain
 
-After 17 years of building software—shipping products, debugging production failures, maintaining systems—certain patterns keep recurring:
+This exploration is grounded in a specific context: **enterprise web development**.
 
+Not systems programming. Not game engines. Not scientific computing. The problems being examined are the problems of business software built for the browser:
+
+- Configuration that works locally but fails in production
 - Null pointer exceptions in code that seemed safe
 - Exception handlers that swallow errors silently
-- Configuration that works locally but fails in production
 - Deeply nested conditionals that nobody can follow
 - SQL queries built from concatenated strings
 - Type systems that don't prevent the bugs that actually happen
+- The React/TypeScript treadmill of complexity
+- Framework churn that exhausts rather than enables
 
 These aren't new observations. Hoare called null his billion-dollar mistake in 2009. The Rust community has been talking about ownership and safety for over a decade. Functional programming has offered alternatives to exceptions for even longer.
 
 And yet, most developers still work in ecosystems where these problems persist. The lessons haven't fully propagated. The defaults haven't changed.
 
-So the question arose: what if they did? What if a language made different defaults? What if the easy path were also the safe path?
+A question surfaces: what if they did? What if a language made different defaults? What if the easy path were also the safe path?
 
 This book is an attempt to think through what that might look like.
 
-## What Hindsight Imagines
+## What Such a Language Might Imagine
 
-If Hindsight existed, it would imagine a world where:
+A language built on these principles might imagine a world where:
 
-- **Null doesn't exist.** Absence is explicit. It's modeled with `T?` or union types, and the compiler ensures handling.
+- **Null doesn't exist.** Absence is explicit, modeled with `T?` or union types, and the compiler ensures handling.
 
-- **Exceptions don't exist.** Errors are values in the return type. Forgetting to handle failure isn't possible because the type system won't allow it.
+- **Exceptions don't exist.** Errors are values in the return type. Forgetting to handle failure becomes impossible because the type system won't allow it.
 
 - **Mutation is opt-in.** Immutable by default. Mutability must be explicitly chosen.
 
@@ -84,9 +88,9 @@ These are aspirations. Each one raises questions not yet fully answered. Each on
 
 ## What's Probably Wrong
 
-Honesty about the gaps is important:
+Honesty about the gaps:
 
-**Type system soundness.** This book sketches a type system with named types, unions, and bounded integers. It hasn't been proven sound. All the inference edge cases haven't been worked through. A type theorist might find fundamental flaws.
+**Type system soundness.** This book sketches a type system with named types, unions, and bounded integers. It hasn't been proven sound. The inference edge cases haven't been worked through. A type theorist might find fundamental flaws.
 
 **Performance.** The assumption is that safety features can be optimized away. There are no benchmarks. No profiling data. Assertions without evidence.
 
@@ -96,7 +100,7 @@ Honesty about the gaps is important:
 
 **Ecosystem.** A language without libraries is a toy. Ideas have been proposed without proving they'd work in practice.
 
-**The unknown unknowns.** There are certainly problems not yet thought of. Language design is hard. Compiler engineering is hard. Getting adoption is hard. This comes from amateurs with frustrations, not experts with solutions.
+**The unknown unknowns.** There are certainly problems not yet anticipated. Language design is hard. Compiler engineering is hard. Getting adoption is hard.
 
 Any of these gaps could be fatal. That's the honest truth.
 
@@ -106,19 +110,19 @@ This book is an invitation to think along—and to push back.
 
 If there's a flaw, it should be heard. If an idea is naive, it probably is. If something similar has been tried and failed, understanding why would be valuable.
 
-The goal isn't to be right. The goal is to explore what "right" might look like.
+The point isn't to be right. The point is to explore what "right" might look like.
 
-Maybe Hindsight never gets built. Maybe it gets built and the ideas don't work. Maybe experts will read this and explain exactly why each chapter is wrong. All of those outcomes would be valuable if they help clarify what programming languages *could* be—or why they can't be what's imagined here.
+Maybe the language described here never gets built. Maybe it gets built and the ideas don't work. Maybe experts will read this and explain exactly why each chapter is wrong. All of those outcomes would be valuable if they help clarify what programming languages *could* be—or why they can't be what's imagined here.
 
-Or maybe—and this is the audacious hope—some of these ideas will resonate. Maybe they'll propagate, whether into Hindsight or into other languages. Maybe someone with the right skills will see something worth pursuing.
+Or maybe—and this is the audacious hope—some of these ideas will resonate. Maybe they'll propagate, whether into this language or into others. Maybe someone with the right skills will see something worth pursuing.
 
 That would be enough.
 
-## On Humility and Conviction
+## On Tone
 
 The chapters that follow have a more assertive tone than this preface. They say "Hindsight does X" not "Hindsight might do X." Positions are stated directly.
 
-That's intentional. It's easier to critique a clearly stated position than a hedge. Vague ideas invite vague responses. The goal has been to be specific enough to be wrong.
+That's deliberate. It's easier to critique a clearly stated position than a hedge. Vague ideas invite vague responses. The aim is to be specific enough to be wrong.
 
 But hold the assertions lightly. They're proposals dressed as decisions. Arguments dressed as axioms. Written as if certain because certainty is clearer—not because it's been earned.
 
