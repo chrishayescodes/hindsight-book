@@ -1,6 +1,51 @@
 # Chapter 2: Design Philosophy
 
-> *"Monday morning quarterbacking programming language design. The game was watched. Plays that struggled were seen. Now, wondering what else might work."*
+> *"Common sense is the Monday morning quarterback who could have won the ball game if he had been on the team. But he never is. He's high up in the stands with a flask on his hip."*
+> — Raymond Chandler, *Playback*
+
+---
+
+## On Hindsight and Foresight
+
+> *"Hindsight is notably cleverer than foresight."*
+> — Admiral Chester W. Nimitz
+
+This is usually said as criticism. The implication: anyone can be smart after the fact. Real wisdom is seeing what's coming, not analyzing what already happened.
+
+But there's another way to read it.
+
+Hindsight *is* cleverer than foresight. That's not a bug—it's a feature. Hindsight has data. Foresight has guesses. Hindsight knows which bets paid off. Foresight is still placing them.
+
+> *"Hindsight is the historian's necessary vice."*
+> — Hilary Mantel
+
+Vice, she calls it. As if learning from the past were something to apologize for. As if the alternative—repeating mistakes because examining them feels unsporting—were somehow more virtuous.
+
+The programming language community has produced fifty years of hindsight. Fifty years of shipped languages, documented regrets, public apologies. Tony Hoare called null references his "billion-dollar mistake." Brendan Eich has spoken candidly about JavaScript's ten-day origins. The `goto` wars were fought and settled. The problems with inheritance, with exceptions, with implicit coercion—these aren't mysteries. They're case studies.
+
+> *"In the financial markets, hindsight is forever 20/20, but foresight is legally blind."*
+> — Benjamin Graham
+
+Graham meant this as caution: don't trust anyone who claims they saw it coming. But turn it around. If hindsight is 20/20, why not use it? Why design languages as if the last fifty years didn't happen? Why make the same bets when we already know which ones lost?
+
+The Monday morning quarterback gets mocked because he wasn't on the field. Fair enough. But what if you *could* be on the field—and you *could* watch the game first? What if you could see every play that failed, every formation that collapsed, every trick that stopped working after the first quarter?
+
+That's the position language designers are in today. The game tape exists. The failures are documented. The question isn't whether hindsight is fair—it's whether ignoring it is wise.
+
+> *"Hindsight. It's like foresight without a future."*
+> — Kevin Kline
+
+Clever, but backwards. Hindsight *is* the future—for anyone willing to learn from it. The patterns that failed will fail again. The mistakes that cost billions will cost billions more. The designs that made maintenance nightmares will make new nightmares for new maintainers.
+
+Unless someone decides to do something different.
+
+---
+
+This book is an exercise in applied hindsight. Not prediction. Not innovation for its own sake. Just the simple, obvious question: *given what we now know, what might we do differently?*
+
+The answers aren't always clear. Hindsight shows what failed; it doesn't always show what would have succeeded. But it narrows the search space. It eliminates the obviously wrong. It turns "anything is possible" into "here's what's worth trying."
+
+What follows is a design philosophy built on that foundation. Not clever foresight. Just careful hindsight, applied systematically.
 
 ---
 

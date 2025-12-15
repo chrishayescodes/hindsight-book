@@ -23,31 +23,19 @@ This is an exploration—a thought experiment about what a programming language 
 
 The name "Hindsight" reflects exactly that: the benefit of looking backward at decades of language design, production failures, 3am debugging sessions, and accumulated wisdom. The question being asked: **what if it were possible to start over?**
 
-The name might suggest criticism—looking back only at mistakes. But hindsight also reveals what worked. Rust's `mut` keyword that makes mutation visible. ML's pattern matching that eliminates entire categories of bugs. Haskell's type inference that reduces boilerplate without sacrificing safety. TypeScript's gradual typing that met developers where they were. These aren't failures to learn from; they're successes to adopt.
+Hindsight cuts both ways. Yes, it means seeing the mistakes—the billion-dollar null, the exception that silently swallowed an error, the mutable state that corrupted itself. But it also means seeing the solutions that emerged: Rust's `mut` keyword that makes mutation visible, ML's pattern matching that eliminates entire categories of bugs, Haskell's type inference that reduces boilerplate without sacrificing safety. Learning from the past means learning from both.
 
 Hindsight means learning from the past—both what went wrong and what went right.
 
-Whether these ideas hold together is unclear. Whether they're implementable. Whether they'd be usable at scale. This exploration does not come from compiler engineers or type theorists—it emerges from frustrations felt repeatedly in production systems, accompanied by wondering whether those frustrations were inevitable.
-
-Maybe they are. Maybe everything proposed here has been tried and failed for good reasons not yet understood. That's entirely possible.
-
-But it seemed worth writing down.
+Some will ask whether these ideas can be implemented efficiently. That's a fair question—but it's not the one being asked here. This is an exploration of principles, not a proof of feasibility.
 
 ## An Inversion
 
-Dennis Ritchie built C, then documented it. The language came first; the book followed. He knew it worked because it was working.
+Dennis Ritchie built C, then documented it. The language came first; the book followed.
 
-This book attempts the opposite.
+This book doesn't assume that sequence. Maybe the language never gets built. Maybe it can't be. The value isn't in eventual implementation—it's in thinking through what a language *should* do, freed from the constraints of what's easy to build.
 
-This is the book before the language. The ideas before the implementation. The questions before anyone has proven the answers are coherent. Ritchie could write with authority because he'd solved the problems. This book is written with curiosity, still asking if the problems identified are even the right ones.
-
-That inversion is either profound or foolish. Probably both.
-
-The intent: think through the *why* before getting lost in the *how*. Articulate principles before syntax consumes all the oxygen. Have the arguments—internally and with others—before anyone writes a line of compiler code.
-
-The risk is obvious: theory without practice is fantasy. A language that exists only on paper has solved nothing. The gap between "this seems like a good idea" and "this actually works" is vast, and many elegant ideas have died in that gap.
-
-That risk accompanies the exploration.
+That said: the landscape has shifted. Fifty years of language lessons are documented and searchable. AI can accelerate both exploration and implementation. A domain-specific language—one tailored for enterprise web development rather than designed to be everything to everyone—might be more tractable than the general-purpose languages of the past. The thought experiment might be more actionable than it once would have been.
 
 ## The Domain
 
@@ -90,37 +78,27 @@ A language built on these principles might imagine a world where:
 
 These are aspirations. Each one raises questions not yet fully answered. Each one has edge cases not yet considered. Each one might be wrong—not just in implementation, but in conception.
 
-## What's Probably Wrong
+## What This Book Is Not
 
-Honesty about the gaps:
+This book leaves questions unanswered. That's intentional.
 
-**Type system soundness.** This book sketches a type system with named types, unions, and bounded integers. It hasn't been proven sound. The inference edge cases haven't been worked through. A type theorist might find fundamental flaws.
+**Type system soundness.** The type system sketched here—named types, unions, bounded integers—hasn't been proven sound. A type theorist might find fundamental flaws.
 
-**Performance.** The assumption is that safety features can be optimized away. There are no benchmarks. No profiling data. Assertions without evidence.
+**Performance.** No benchmarks, no profiling. The assumption that safety features can be optimized away is unproven.
 
-**Ergonomics at scale.** Small examples are clean. What happens with 100,000 lines of code and 50 developers? Unknown.
+**Ergonomics at scale.** Small examples are clean. What happens with 100,000 lines of code and 50 developers is unknown.
 
-**DSL boundaries.** Typed DSL blocks sound elegant. Actually parsing SQL at compile time, validating against schemas, handling dialect differences? Barely sketched.
+**Ecosystem.** A language without libraries is a toy. None exist here.
 
-**Ecosystem.** A language without libraries is a toy. Ideas have been proposed without proving they'd work in practice.
-
-**The unknown unknowns.** There are certainly problems not yet anticipated. Language design is hard. Compiler engineering is hard. Getting adoption is hard.
-
-Any of these gaps could be fatal. That's the honest truth.
+These are real concerns. They're out of scope. This book is about articulating principles, not proving they work.
 
 ## An Invitation
 
-This book is an invitation to think along—and to push back.
+This book makes assertions. They come from watching patterns repeat across decades of production systems—and believing those patterns aren't inevitable.
 
-If there's a flaw, it should be heard. If an idea is naive, it probably is. If something similar has been tried and failed, understanding why would be valuable.
+Some of these assertions will be wrong. That's fine. The invitation is to engage: push back, point out what's been tried, explain why something can't work. The goal isn't to be right. It's to be clear enough to be corrected.
 
-The point isn't to be right. The point is to explore what "right" might look like.
-
-Maybe the language described here never gets built. Maybe it gets built and the ideas don't work. Maybe experts will read this and explain exactly why each chapter is wrong. All of those outcomes would be valuable if they help clarify what programming languages *could* be—or why they can't be what's imagined here.
-
-Or maybe—and this is the audacious hope—some of these ideas will resonate. Maybe they'll propagate, whether into this language or into others. Maybe someone with the right skills will see something worth pursuing.
-
-That would be enough.
+Write in the margins. Argue with the page. If something feels off, it probably is—figure out why. This book is meant to be questioned, not absorbed.
 
 ## On Tone
 
