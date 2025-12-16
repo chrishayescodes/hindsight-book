@@ -4,6 +4,52 @@
 
 ---
 
+## 10.0 Boundaries Already Speak Different Languages
+
+Every interesting program talks to something else. Databases. APIs. Browsers. File systems. And at every one of these boundaries, you're already using a domain-specific language—whether you acknowledge it or not.
+
+```
+Boundary          Language
+─────────────────────────────
+Database          SQL
+Browser           HTML, CSS, JavaScript
+API contracts     JSON Schema, OpenAPI
+Configuration     YAML, TOML, JSON
+Build systems     Make, Gradle, custom DSLs
+```
+
+These aren't arbitrary choices. SQL exists because set-based relational operations don't map cleanly to imperative code. HTML exists because document structure isn't the same as program logic. Each boundary language evolved to express something that general-purpose languages express poorly.
+
+Current approaches to this reality:
+
+| Approach | Problem |
+|----------|---------|
+| Strings | No compile-time validation. SQL injection. Typos become runtime errors. |
+| ORMs/Builders | Verbose. Leak abstractions. Can't express everything the underlying language can. |
+| Code generation | Build complexity. Stale artifacts. Two sources of truth. |
+| External tools | Separate compilation step. Integration friction. |
+
+These tools add value, but they're working around a fundamental mismatch: the host language wasn't designed to embed other languages.
+
+The question isn't whether to use DSLs at boundaries—you already do. The question is whether the language acknowledges this or forces you to pretend otherwise.
+
+Why should the language at a boundary be the same as the main language? It shouldn't. SQL is better at expressing queries than method chains. HTML is better at expressing document structure than nested function calls. The specialized language exists because it's the right tool for that problem.
+
+What's missing isn't a way to avoid DSLs—it's a way to *embed them safely*. Type-checked. Validated at compile time. With the host language's type system reaching into the embedded language and vice versa.
+
+```hindsight
+// The SQL is SQL. The type system ensures it matches.
+let users = @sql {
+    SELECT id, email, name
+    FROM users
+    WHERE active = true
+} as List<User>
+```
+
+This isn't about replacing SQL with a Hindsight equivalent. It's about acknowledging that boundaries speak different languages and providing first-class support for that reality. The embedded language stays expressive. The host language provides safety.
+
+---
+
 ## 10.1 What Are Boundaries?
 
 Boundaries are where your code touches physics:
@@ -210,6 +256,10 @@ Schema tells you the shape. DSL tells you the protocol.
 
 ## 10.10 Who Writes DSLs
 
+Hindsight's position is intentionally restrictive: **DSL creation requires expertise**.
+
+This isn't gatekeeping for its own sake. A DSL for a boundary encodes everything that can go wrong at that boundary. Miss a failure mode, and every program using that DSL has a latent bug. Get the retry semantics wrong, and you've built thundering herds into the language. Misunderstand the protocol's consistency guarantees, and you've created data corruption waiting to happen.
+
 Each DSL requires deep domain expertise:
 
 | DSL | Expertise Required |
@@ -222,11 +272,26 @@ Each DSL requires deep domain expertise:
 
 A DSL is not a weekend project. It's encoded expertise. Years of edge cases.
 
-### Three Options
+### The Pushback
 
-1. **Built by Hindsight** (rare) — Only if there's expertise AND it's core
-2. **Experts build it** (common) — The framework is provided, they provide knowledge
-3. **Community builds it** (most common) — Open source with expert review
+"So only experts can create DSLs? That's elitist."
+
+Perhaps. But consider the alternative. In most ecosystems, anyone can publish an HTTP client library. The result is dozens of libraries with subtly different timeout behaviors, inconsistent error handling, and varying degrees of correctness. Each project reinvents the same boundary, often getting it slightly wrong in ways that only surface under load.
+
+Hindsight takes the position that boundaries are too important to democratize. The expertise required to correctly model HTTP's failure modes, SQL's transaction semantics, or a message queue's delivery guarantees isn't something a weekend project can replicate.
+
+### Who Provides What
+
+| What | Who |
+|------|-----|
+| DSL framework | Language provides the structure |
+| Core DSLs (http, sql, file) | Built by protocol experts |
+| Vendor DSLs (aws.sqs, azure.servicebus) | Built by vendor experts or community with expert review |
+| Custom DSLs | Built by organizations with domain expertise |
+
+The framework enforces that every DSL answers the same questions: What can fail? What's never safe to hide? What should be configurable? The expertise is in the answers, not the structure.
+
+This is "experts do expert work" applied to language design. Application developers shouldn't need to understand HTTP/2 flow control to make a web request. But someone should—and that someone should encode their knowledge once, correctly, for everyone.
 
 ---
 

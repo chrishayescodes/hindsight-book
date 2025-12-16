@@ -1,4 +1,27 @@
-# 2.12 Commitments and Non-Commitments
+# 2.12 Strategic Positioning
+
+The evidence from fifty years of language design informs a strategy:
+
+| Strategy | Purpose |
+|----------|---------|
+| Book before language | Think it through when changes are cheap |
+| Learn from 50 years of outcomes | We know how decisions played out |
+| Narrow domain focus | Fewer problems to solve means fewer to get wrong |
+| Willingness to throw away work | During design, not after shipping |
+
+A V2 means the V1 shipped with something that didn't work out. Hindsight's bet is that enough is now known—not because we're wiser, but because we have evidence they didn't—to avoid needing one.
+
+This is what the book-first approach is for. Every decision documented. Every edge case considered. Every objection addressed before a single line of compiler code gets written. The cost of changing a design document is measured in hours. The cost of changing a shipped language is measured in decades of backward compatibility.
+
+### Scoped Expertise
+
+Hindsight doesn't claim omniscience. It provides types like `USPostalAddress` because postal systems are well-documented. It doesn't provide medical codes, financial instruments, or aviation standards. Those require domain experts.
+
+The framework is provided. The extension points exist. Expertise comes from elsewhere.
+
+---
+
+## 2.13 Commitments and Non-Commitments
 
 **What Hindsight commits to:**
 
@@ -20,7 +43,7 @@
 
 ---
 
-## 2.13 Why Now?
+## 2.14 Why Now?
 
 Language design has historically required massive investment: years of compiler development, ecosystem building, documentation, tooling. Domain-specific languages were luxuries—interesting in academia, occasionally built by well-funded teams, but generally too expensive for most problems.
 
@@ -44,4 +67,4 @@ Whether this actually works remains to be seen. AI assistance doesn't guarantee 
 
 ---
 
-[← Evidence & Positioning](02_06-evidence.md) | [Chapter 3: Variables & Mutability →](03-variables.md)
+[← Evidence](02_06-evidence.md) | [Chapter 3: Variables & Mutability →](03-variables.md)

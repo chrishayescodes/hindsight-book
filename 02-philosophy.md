@@ -17,8 +17,8 @@ This chapter explores Hindsight's design philosophy—the principles and reasoni
 | [2.5 No V2](02_03-no-v2.md) | No "V2 Will Fix It" |
 | [2.6 Book First](02_04-book-first.md) | The Book Before The Language |
 | [2.7-2.8 Abstractions](02_05-abstractions.md) | Helping vs Hiding & Constraints as Features |
-| [2.9-2.11 Evidence](02_06-evidence.md) | Tools, Borrowing & Positioning |
-| [2.12-2.13 Commitments](02_07-commitments.md) | Commitments & Why Now |
+| [2.9-2.11 Evidence](02_06-evidence.md) | Tools, Borrowing & Learning from Outcomes |
+| [2.12-2.14 Commitments](02_07-commitments.md) | Strategic Positioning, Commitments & Why Now |
 
 ---
 
