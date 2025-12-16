@@ -38,11 +38,9 @@ Libraries can obscure failure modes. DSLs make them explicit.
 
 ```hindsight
 // DSL — failure modes are BAKED into the language
-let customer = http {
+let customer = @http {
     GET "/customers/{id}"
-    expect: Customer
-};
-// Returns: Customer | HttpError | MappingError
+} as Customer | HttpError | MappingError
 // You MUST handle these. Cannot hide them.
 
 // Library (typical approach in other languages)
@@ -94,22 +92,19 @@ dsl file {
 
 ```hindsight
 // HTTP
-let customer = http {
+let customer = @http {
     GET "/customers/{id}"
-    expect: Customer
-};
+} as Customer
 
 // SQL
-let orders = sql {
+let orders = @sql {
     SELECT * FROM orders WHERE customer_id = {customerId}
-    expect: List<Order>
-};
+} as List<Order>
 
 // File
-let config = file {
+let config = @file {
     read "/etc/app/config.json"
-    expect: Config
-};
+} as Config
 ```
 
 Each returns its declared error types. No surprises.
@@ -122,11 +117,10 @@ The protocol decides:
 
 ```hindsight
 // You can't do this:
-let customer = http {
+let customer = @http {
     GET "/customers/{id}"
-    expect: Customer
-    errors: None  // INVALID — can't opt out of physics
-};
+} as Customer  // INVALID — can't opt out of physics
+              // Return type is ALWAYS Customer | HttpError | MappingError
 ```
 
 The DSL defines what can fail. You handle what the DSL says can fail. No more, no less.
@@ -205,10 +199,9 @@ schema stripe from "https://api.stripe.com/openapi/spec.json";
 schema internal from "./schemas/internal.json";
 
 // Use schema in DSL
-let customer = http {
+let customer = @http {
     GET "/v1/customers/{id}"
-    expect: stripe.Customer
-};
+} as stripe.Customer
 ```
 
 Schema tells you the shape. DSL tells you the protocol.
@@ -286,12 +279,12 @@ The language doesn't version. DSLs do. Different concerns.
 Boundary:    Touches physics         → Language-level DSL
 Library:     Pure computation        → Import
 
-HTTP:        Network card            → DSL (http { })
+HTTP:        Network card            → DSL (@http { })
 Sort:        Just math               → Library (list.sort())
 JSON parse:  Just transformation     → Library (Json.parse())
-File read:   Disk access             → DSL (file { })
+File read:   Disk access             → DSL (@file { })
 Regex:       Just pattern matching   → Library (Regex.match())
-Database:    Remote machine          → DSL (sql { })
+Database:    Remote machine          → DSL (@sql { })
 ```
 
 You can't `npm install` physics. Boundaries are built into the language.
