@@ -205,6 +205,12 @@ What went wrong wasn't the insight. What went wrong was the implementation.
 
 The enterprise domain needed modeling. OOP promised modeling. OOP delivered a different set of problems.
 
+What happened? One possibility: the original insight was wrong. Domain modeling through objects was never the right approach. Functional programming advocates make this case—data and functions should be separate, not bundled.
+
+Another possibility: the insight was right, but the implementation accumulated mistakes. Null was added for convenience. Exceptions were added because error handling is annoying. Inheritance was added because code reuse seemed valuable. Mutation was the default because immutability seemed expensive. Each decision made sense locally. Together, they undermined the original vision.
+
+Hindsight takes the second view. The insight—that business software benefits from explicit domain modeling—seems correct. The implementation—OOP as it actually exists—seems flawed. What would it look like to take the insight seriously while avoiding the implementation mistakes? That's the exploration.
+
 ---
 
 ### Critics Miss The Context
@@ -289,26 +295,6 @@ Hindsight tries to ask that question—for programming languages, at least.
 
 ---
 
-### Sidebar: Simula's Ghost
-
-It's worth sitting with the irony.
-
-Simula was created in 1962. Object-oriented programming spread from there to Smalltalk, to C++, to Java, to C#, to every enterprise codebase in existence. The paradigm won. It became the default way to build business software.
-
-And yet, fifty years later, enterprise developers are still struggling with the same problems: null pointers, invalid state, unhandled errors, incomprehensible business logic. The paradigm that was supposed to make domain modeling natural somehow made it bureaucratic instead.
-
-What happened?
-
-One possibility: the original insight was wrong. Domain modeling through objects was never the right approach. Functional programming advocates make this case—data and functions should be separate, not bundled.
-
-Another possibility: the insight was right, but the implementation accumulated mistakes. Null was added for convenience. Exceptions were added because error handling is annoying. Inheritance was added because code reuse seemed valuable. Mutation was the default because immutability seemed expensive. Each decision made sense locally. Together, they undermined the original vision.
-
-Hindsight takes the second view. The insight—that business software benefits from explicit domain modeling—seems correct. The implementation—OOP as it actually exists—seems flawed.
-
-What would it look like to take the insight seriously while avoiding the implementation mistakes? That's the exploration.
-
----
-
 Hindsight's design principle: **Don't allow, then discourage. Just don't allow.**
 
 Other languages say "you can do X, but you shouldn't." Then they write style guides. Then linters. Then code review checklists. Then everyone does X anyway because the language allows it and deadlines are real.
@@ -385,9 +371,7 @@ The better example is Linus Torvalds rejecting code that works. Contributors lab
 
 This is the discipline Hindsight aspires to. Not endless refinement to avoid judgment. Not reckless shipping to avoid thought. But careful commitment: think it through, make the decision, live with the consequences.
 
-The hindsight exists. Fifty years of shipped languages. Fifty years of documented regrets. Tony Hoare apologized for null. Brendan Eich has spoken about JavaScript's ten-day origins. The mistakes have been made, publicly, with consequences.
-
-The question is whether that information will be used—before the foundation is poured, while it can still be changed.
+The hindsight exists. The question is whether it will be used—before the foundation is poured, while it can still be changed.
 
 ---
 
@@ -627,15 +611,9 @@ This objection deserves respect—in its domain.
 
 For game engines rendering 60 frames per second, every cycle matters. For operating system kernels handling interrupts, abstraction costs are real. For high-frequency trading systems measuring latency in microseconds, the assembly matters.
 
-But Hindsight doesn't target those domains.
+But Hindsight doesn't target those domains. As covered earlier: enterprise bottlenecks are database queries, network calls, and human comprehension—not CPU cycles. "Show me the benchmarks" misses the point when the cost of a null pointer exception in production dwarfs any cycle cost of compile-time checks.
 
-Enterprise web development has different bottlenecks. The slow part is rarely the CPU. It's the database query that returns too many rows. The network call to a third-party API. The human trying to understand why the billing calculation is wrong at 3am. The new developer reading business logic nested seven conditionals deep.
-
-Real performance gains in enterprise apps come from architectural decisions: caching user icons from Entra ID instead of calling their API on every request, batching database writes, adding an index to a query that was doing a full table scan. These are orders of magnitude improvements. Shaving cycles off in-memory business logic doesn't move the needle when the HTTP round-trip to a third-party service takes 200 milliseconds.
-
-In this context, "show me the benchmarks" somewhat misses the point. The cost of a null pointer exception in production—the debugging time, the customer impact, the 3am page—dwarfs any cycle cost of compile-time safety checks. The cost of silent error swallowing—the data corruption discovered weeks later—makes abstraction overhead irrelevant.
-
-Performance criticism is valid for performance-critical domains. But enterprise business logic is correctness-critical, maintainability-critical, debuggability-critical. The bottleneck is human comprehension, not CPU cycles.
+Performance criticism is valid for performance-critical domains. Enterprise business logic is correctness-critical, maintainability-critical, debuggability-critical.
 
 That said, there's no reason safety and performance should conflict. Most of Hindsight's constraints are enforced at compile time, not runtime. The assembly, when it eventually exists, should look similar to what a careful developer would write by hand—just with the mistakes already caught.
 
@@ -685,25 +663,37 @@ For the novel concepts, there's reasoning—explored throughout this book—but 
 
 ---
 
-## 2.11 Things Will Go Wrong
+## 2.11 Positioning to Avoid V2
 
-The language is named for learning from mistakes. That includes its own.
+The language is named for hindsight—the unfair advantage of going last.
 
 ```
-Hindsight about other languages:  "They made mistakes. Lessons exist."
-Hindsight about itself:           "Mistakes will happen. Learning must follow."
+Past designers:    Made the best calls they could with information available.
+Hindsight:         Has fifty years of outcomes they couldn't have known.
 ```
 
-When something is wrong:
-1. Admit it
-2. Replace, don't patch
-3. Start fresh with what was learned
+This isn't criticism. Tony Hoare added null because it was easy and nothing suggested it would matter. Brendan Eich built JavaScript in ten days because that's what the timeline allowed. The C designers made mutation the default because memory was expensive and immutability seemed like a luxury. These were reasonable decisions. The consequences only became visible after decades of use at scale.
+
+Hindsight's advantage isn't being smarter. It's being later. The outcomes are documented. The patterns are known. What seemed reasonable in 1970 or 1995 can now be evaluated against fifty years of evidence.
+
+This is what the book-first approach is for. Every decision documented. Every edge case considered. Every objection addressed before a single line of compiler code gets written. The cost of changing a design document is measured in hours. The cost of changing a shipped language is measured in decades of backward compatibility.
+
+Hindsight's strategic positioning:
+
+| Strategy | Purpose |
+|----------|---------|
+| Book before language | Think it through when changes are cheap |
+| Learn from 50 years of outcomes | We know how decisions played out |
+| Narrow domain focus | Fewer problems to solve means fewer to get wrong |
+| Willingness to throw away work | During design, not after shipping |
+
+A V2 means the V1 shipped with something that didn't work out. Hindsight's bet is that enough is now known—not because we're wiser, but because we have evidence they didn't—to avoid needing one.
 
 ### Scoped Expertise
 
-Hindsight claims to provide types like `USPostalAddress`. It doesn't claim to provide medical codes, financial instruments, or aviation standards. Those require domain experts.
+That said, Hindsight doesn't claim omniscience. It provides types like `USPostalAddress` because postal systems are well-documented. It doesn't claim to provide medical codes, financial instruments, or aviation standards. Those require domain experts.
 
-The framework is provided. Expertise comes from elsewhere.
+The framework is provided. The extension points exist. Expertise comes from elsewhere.
 
 ---
 
@@ -714,7 +704,7 @@ The framework is provided. Expertise comes from elsewhere.
 | Commitment | What It Means |
 |------------|---------------|
 | Get it right up front | Don't ship what isn't ready |
-| Replace, not patch | Wrong? Start fresh. |
+| Throw away work during design | Wrong direction? Restart before it's expensive |
 | Scoped expertise | Only claim mastery where it exists |
 | Rationale documentation | Every decision has a "why" |
 
@@ -722,10 +712,10 @@ The framework is provided. Expertise comes from elsewhere.
 
 | Non-Commitment | Why |
 |----------------|-----|
-| Versioned primitives | Accumulates mistakes |
-| Backward compatibility | Sometimes things are wrong |
+| Versioned primitives | Accumulates mistakes instead of preventing them |
+| Backward compatibility at all costs | Design carefully; don't plan for failure |
 | Mastering every domain | Experts exist |
-| Permanent decisions | Evidence can change minds |
+| Shipping before ready | The cost of wrong is too high |
 
 ---
 
