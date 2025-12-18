@@ -42,4 +42,4 @@ No null             → Absence is explicit, not hidden
 
 ---
 
-[← Chapter 2: Philosophy](02_-philosophy.md) | [Chapter 4: Type System →](04-types.md)
+[← Chapter 2: Philosophy](02_-philosophy.md) | [Chapter 4: Type System →](04_-types.md)

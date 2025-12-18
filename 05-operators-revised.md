@@ -556,4 +556,4 @@ Whether this is the right trade-off for enterprise web development—where most 
 
 ---
 
-[← Chapter 4: Types](04-types.md) | [Chapter 6: Control Flow →](06-control-flow.md)
+[← Chapter 4: Types](04_-types.md) | [Chapter 6: Control Flow →](06-control-flow.md)

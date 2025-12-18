@@ -273,4 +273,4 @@ let slice = list[2..=5];   // Elements 2, 3, 4, 5
 
 ---
 
-[← Chapter 4: Types](04-types.md) | [Chapter 6: Control Flow →](06-control-flow.md)
+[← Chapter 4: Types](04_-types.md) | [Chapter 6: Control Flow →](06-control-flow.md)

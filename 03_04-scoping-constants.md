@@ -48,4 +48,4 @@ Constants must be:
 
 ---
 
-[← Shadowing](03_03-shadowing.md) | [Chapter 4: Type System →](04-types.md)
+[← Shadowing](03_03-shadowing.md) | [Chapter 4: Type System →](04_-types.md)
