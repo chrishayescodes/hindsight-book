@@ -39,4 +39,4 @@ This chapter explores Hindsight's design philosophy—the principles and reasoni
 
 ---
 
-[← Chapter 1: The Zen](01-zen.md) | [Chapter 3: Variables & Mutability →](03-variables.md)
+[← Chapter 1: The Zen](01-zen.md) | [Chapter 3: Variables & Mutability →](03_-variables.md)

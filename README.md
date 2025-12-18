@@ -31,7 +31,7 @@ Why Hindsight exists, the philosophy behind it, and how to read this book.
 
 | Chapter | Title | Description |
 |---------|-------|-------------|
-| [03](03-variables.md) | Variables & Mutability | Declarations, shadowing, immutability |
+| [03](03_-variables.md) | Variables & Mutability | Declarations, shadowing, immutability |
 | [04](04-types.md) | Type System | Named types, unions, records, construction |
 | [05](05-operators.md) | Operators | Arithmetic, comparison, pipes, spread |
 | [06](06-control-flow.md) | Control Flow | Match, when, loops, blocks |

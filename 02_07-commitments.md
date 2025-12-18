@@ -83,4 +83,4 @@ Whether this actually works remains to be seen. AI assistance doesn't guarantee 
 
 ---
 
-[← Evidence](02_06-evidence.md) | [Chapter 3: Variables & Mutability →](03-variables.md)
+[← Evidence](02_06-evidence.md) | [Chapter 3: Variables & Mutability →](03_-variables.md)
