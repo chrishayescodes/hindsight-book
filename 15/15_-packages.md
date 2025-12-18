@@ -1,4 +1,4 @@
-# Chapter 16: Package Management
+# Chapter 15: Package Management
 
 > *"If a pattern needs tooling, consider language support."*
 
@@ -11,10 +11,10 @@ This chapter explores Hindsight's approach to package management—trading openn
 | Section | Topic |
 |---------|-------|
 | [Introduction](15_00-intro.md) | Package Ecosystem Tradeoffs & Core Principles |
-| [16.3 Blessed](15_01-blessed.md) | The Blessed Collection |
-| [16.4-16.5 Capabilities](15_02-capabilities.md) | Capability System & WASM Sandbox |
-| [16.6-16.7 Trust](15_03-trust.md) | Trust Hierarchy & What This Prevents |
-| [16.8-16.10 Summary](15_04-boundaries-summary.md) | What Boundaries Replace & Summary |
+| [15.3 Blessed](15_01-blessed.md) | The Blessed Collection |
+| [15.4-15.5 Capabilities](15_02-capabilities.md) | Capability System & WASM Sandbox |
+| [15.6-15.7 Trust](15_03-trust.md) | Trust Hierarchy & What This Prevents |
+| [15.8-15.10 Summary](15_04-boundaries-summary.md) | What Boundaries Replace & Summary |
 
 ---
 
@@ -47,4 +47,4 @@ charts = "github:trusteduser/charts@1.2.3"  # Named source
 
 ---
 
-[← Chapter 15: Toolchain](../14/14-toolchain.md) | [Appendix A: Grammar Reference →](../appendix-a-grammar.md)
+[← Chapter 14: Toolchain](../14/14_-toolchain.md) | [Chapter 16: Modules →](../16/16_-modules.md)

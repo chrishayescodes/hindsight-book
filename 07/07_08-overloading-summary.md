@@ -85,4 +85,4 @@ Whether these choices produce better outcomes than familiar alternatives—overl
 
 ---
 
-[← Parameters](07_07-parameters.md) | [Chapter 8: Pattern Matching →](../08/08-pattern-matching.md)
+[← Parameters](07_07-parameters.md) | [Chapter 8: Errors & Faults →](../08/08_-errors-and-faults.md)

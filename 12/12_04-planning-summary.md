@@ -50,4 +50,4 @@ The compiler is source of truth for all three.
 
 ---
 
-[← Trends & CI](12_03-trends-ci.md) | [Chapter 14: Optimization →](../13/13-optimization.md)
+[← Trends & CI](12_03-trends-ci.md) | [Chapter 13: Optimization →](../13/13_-optimization.md)

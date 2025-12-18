@@ -52,4 +52,4 @@ Whether removing the shortcut is worth the verbosity depends on how much the uni
 
 ---
 
-[← Chapter 5: Operators](../05/05_-operators.md) | [Chapter 7: Functions →](../07/07-functions.md)
+[← Chapter 5: Operators](../05/05_-operators.md) | [Chapter 7: Functions →](../07/07_-functions.md)

@@ -46,4 +46,4 @@ This chapter explores how Hindsight approaches functions—learning from documen
 
 ---
 
-[← Chapter 6: Control Flow](../06/06_-control-flow.md) | [Chapter 8: Pattern Matching →](../08/08-pattern-matching.md)
+[← Chapter 6: Control Flow](../06/06_-control-flow.md) | [Chapter 8: Errors & Faults →](../08/08_-errors-and-faults.md)

@@ -16,4 +16,4 @@ What is known is that deep nesting causes problems and scattered validation obsc
 
 ---
 
-[← Blocks & Returns](06_05-blocks-returns.md) | [Chapter Index](06_-control-flow.md) | [Chapter 7: Functions →](../07/07-functions.md)
+[← Blocks & Returns](06_05-blocks-returns.md) | [Chapter Index](06_-control-flow.md) | [Chapter 7: Functions →](../07/07_-functions.md)

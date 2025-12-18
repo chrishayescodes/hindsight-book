@@ -1,4 +1,4 @@
-# Chapter 11: Async & Actors
+# Chapter 10: Async & Actors
 
 > *"Async is state, not syntax. State machines are explicit, not hidden."*
 
@@ -13,14 +13,14 @@ What if the state machine were explicit? What if every async operation showed it
 | Section | Topic |
 |---------|-------|
 | [Introduction](10_00-intro.md) | The Problem With async/await |
-| [11.1 State Machines](10_01-state-machines.md) | Async as Explicit State |
-| [11.2 Actors](10_02-actors.md) | Actor Systems, Messages |
-| [11.3 Serialization](10_03-serialization.md) | Built-In Serialization |
-| [11.4 Supervision](10_04-supervision.md) | Supervision Trees |
-| [11.5 Async Types](10_05-async-types.md) | Return Types, Composition |
-| [11.6 Timeouts & Parallelism](10_06-timeouts-parallelism.md) | Timeouts, Parallel, Race |
-| [11.7 Event Sourcing](10_07-event-sourcing.md) | State Machines + Messages |
-| [11.8 Summary](10_08-summary.md) | Concept Reference |
+| [10.1 State Machines](10_01-state-machines.md) | Async as Explicit State |
+| [10.2 Actors](10_02-actors.md) | Actor Systems, Messages |
+| [10.3 Serialization](10_03-serialization.md) | Built-In Serialization |
+| [10.4 Supervision](10_04-supervision.md) | Supervision Trees |
+| [10.5 Async Types](10_05-async-types.md) | Return Types, Composition |
+| [10.6 Timeouts & Parallelism](10_06-timeouts-parallelism.md) | Timeouts, Parallel, Race |
+| [10.7 Event Sourcing](10_07-event-sourcing.md) | State Machines + Messages |
+| [10.8 Summary](10_08-summary.md) | Concept Reference |
 
 ---
 
@@ -52,4 +52,4 @@ The state machine is explicit. You can see all states, persist any state, resume
 
 ---
 
-[← Chapter 10: Boundaries](../09/10_-boundaries.md) | [Chapter 12: Configuration →](../11/12-configuration.md)
+[← Chapter 9: Boundaries](../09/09_-boundaries.md) | [Chapter 11: Configuration →](../11/11_-configuration.md)

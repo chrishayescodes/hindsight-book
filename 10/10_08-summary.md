@@ -37,4 +37,4 @@ The enterprise web development context this book assumes generally benefits from
 
 ---
 
-[← Event Sourcing](10_07-event-sourcing.md) | [Chapter Index](10_-async.md) | [Chapter 12: Configuration →](../11/12-configuration.md)
+[← Event Sourcing](10_07-event-sourcing.md) | [Chapter Index](10_-async.md) | [Chapter 11: Configuration →](../11/11_-configuration.md)

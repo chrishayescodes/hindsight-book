@@ -1,4 +1,4 @@
-# Chapter 12: Configuration
+# Chapter 11: Configuration
 
 > *"Good defaults mean zero config for common cases. Full control available when needed."*
 
@@ -11,12 +11,12 @@ This chapter explores Hindsight's approach to configuration—progressive disclo
 | Section | Topic |
 |---------|-------|
 | [Introduction](11_00-intro.md) | Configuration Philosophy |
-| [12.2 Layers](11_01-layers.md) | Configuration Layers (Baked → DSL → Call-site → Policy) |
-| [12.3 Progressive](11_02-progressive-disclosure.md) | Progressive Disclosure (Zero Config to Full Control) |
-| [12.4-12.5 Defaults](11_03-defaults.md) | System Defaults & App-Level Defaults |
-| [12.6 Policies](11_04-policies.md) | App-Level Policies |
-| [12.7-12.8 Visibility](11_05-visibility-validation.md) | Configuration Visibility & Validation |
-| [12.9-12.10 Summary](11_06-named-configs-summary.md) | Named Configurations & Summary |
+| [11.2 Layers](11_01-layers.md) | Configuration Layers (Baked → DSL → Call-site → Policy) |
+| [11.3 Progressive](11_02-progressive-disclosure.md) | Progressive Disclosure (Zero Config to Full Control) |
+| [11.4-11.5 Defaults](11_03-defaults.md) | System Defaults & App-Level Defaults |
+| [11.6 Policies](11_04-policies.md) | App-Level Policies |
+| [11.7-11.8 Visibility](11_05-visibility-validation.md) | Configuration Visibility & Validation |
+| [11.9-11.10 Summary](11_06-named-configs-summary.md) | Named Configurations & Summary |
 
 ---
 
@@ -42,4 +42,4 @@ This chapter explores Hindsight's approach to configuration—progressive disclo
 
 ---
 
-[← Chapter 11: Async](../10/10-async.md) | [Chapter 13: Technical Debt →](../12/12-debt.md)
+[← Chapter 10: Async](../10/10_-async.md) | [Chapter 12: Technical Debt →](../12/12_-debt.md)

@@ -1,4 +1,4 @@
-# Chapter 14: Optimization
+# Chapter 13: Optimization
 
 > *"Constraints as features. Safety comes from what you can't do."*
 
@@ -13,11 +13,11 @@ No null means no null checks. No exceptions means no exception tables. No inheri
 | Section | Topic |
 |---------|-------|
 | [Introduction](13_00-intro.md) | Constraints Enable Optimization, Compiler Knowledge |
-| [14.1 Explicitness](13_01-explicitness.md) | Compile-Time vs Runtime Costs |
-| [14.2 Trapdoors](13_02-trapdoors.md) | Escape Hatches, Explicit Bypasses |
-| [14.3 Optimization Levels](13_03-optimization-levels.md) | Algorithmic, Structural, Micro |
-| [14.4 Profiling](13_04-profiling.md) | Profile-Guided Optimization, Build Config |
-| [14.5 Summary](13_05-summary.md) | Philosophy, Principles |
+| [13.1 Explicitness](13_01-explicitness.md) | Compile-Time vs Runtime Costs |
+| [13.2 Trapdoors](13_02-trapdoors.md) | Escape Hatches, Explicit Bypasses |
+| [13.3 Optimization Levels](13_03-optimization-levels.md) | Algorithmic, Structural, Micro |
+| [13.4 Profiling](13_04-profiling.md) | Profile-Guided Optimization, Build Config |
+| [13.5 Summary](13_05-summary.md) | Philosophy, Principles |
 
 ---
 
@@ -45,4 +45,4 @@ Constraints give the compiler more information, not less.
 
 ---
 
-[← Chapter 13: Technical Debt](../12/13-debt.md) | [Chapter 15: Toolchain →](../14/15-toolchain.md)
+[← Chapter 12: Technical Debt](../12/12_-debt.md) | [Chapter 14: Toolchain →](../14/14_-toolchain.md)

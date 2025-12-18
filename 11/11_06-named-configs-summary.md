@@ -47,4 +47,4 @@ Named configurations allow reuse across call sites while keeping the configurati
 
 ---
 
-[← Visibility & Validation](11_05-visibility-validation.md) | [Chapter 13: Technical Debt →](../12/12-debt.md)
+[← Visibility & Validation](11_05-visibility-validation.md) | [Chapter 12: Technical Debt →](../12/12_-debt.md)

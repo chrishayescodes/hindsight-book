@@ -55,4 +55,4 @@ fn documented() -> () { }
 
 ---
 
-[← Chapter 15: Packages](../../15/15-packages.md) | [Appendix B: Design Decisions →](../B/B_-decisions.md)
+[← Chapter 16: Modules](../../16/16_-modules.md) | [Appendix B: Design Decisions →](../B/B_-decisions.md)

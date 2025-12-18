@@ -1,4 +1,4 @@
-# Chapter 13: Technical Debt
+# Chapter 12: Technical Debt
 
 > *"Escape hatches exist. They cannot be silent."*
 
@@ -11,10 +11,10 @@ This chapter explores Hindsight's approach to technical debt—making every shor
 | Section | Topic |
 |---------|-------|
 | [Introduction](12_00-intro.md) | Philosophy & The Mechanism |
-| [13.3-13.4 Annotations](12_01-annotations.md) | Annotation Types & What Gets Captured |
-| [13.5-13.6 Dashboard](12_02-dashboard.md) | The Debt Dashboard & Queries |
-| [13.7-13.8 Trends](12_03-trends-ci.md) | Trend Tracking & CI Integration |
-| [13.9-13.11 Summary](12_04-planning-summary.md) | Sprint Planning & Summary |
+| [12.3-12.4 Annotations](12_01-annotations.md) | Annotation Types & What Gets Captured |
+| [12.5-12.6 Dashboard](12_02-dashboard.md) | The Debt Dashboard & Queries |
+| [12.7-12.8 Trends](12_03-trends-ci.md) | Trend Tracking & CI Integration |
+| [12.9-12.11 Summary](12_04-planning-summary.md) | Sprint Planning & Summary |
 
 ---
 
@@ -46,4 +46,4 @@ This chapter explores Hindsight's approach to technical debt—making every shor
 
 ---
 
-[← Chapter 12: Configuration](../11/11_-configuration.md) | [Chapter 14: Optimization →](../13/13-optimization.md)
+[← Chapter 11: Configuration](../11/11_-configuration.md) | [Chapter 13: Optimization →](../13/13_-optimization.md)
