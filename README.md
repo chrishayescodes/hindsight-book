@@ -16,7 +16,7 @@ These documents form "the book" — the specification written, debated, and rati
 
 ## Document Structure
 
-### [Preface](00-preface.md)
+### [Preface](00_-preface.md)
 
 Why Hindsight exists, the philosophy behind it, and how to read this book.
 
