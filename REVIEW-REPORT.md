@@ -27,83 +27,73 @@ The Hindsight Language Specification is a substantial and well-conceived documen
 
 ---
 
-## Critical Issues
+## Critical Issues (RESOLVED)
 
-### 1. README Table of Contents Misalignment (CRITICAL)
+### 1. README Table of Contents Misalignment — RESOLVED
 
-The [README.md](README.md) chapter references are **completely out of sync** with actual content. The chapter numbers have drifted by approximately 1-2 positions:
+**Original Problem:** The README chapter references were completely out of sync with actual content.
 
-| README Says | README Topic | Actual Topic | Actual File |
-|-------------|--------------|--------------|-------------|
-| Ch08 | Pattern Matching | Errors & Faults | `08/08_-errors-and-faults.md` |
-| Ch09 | Errors & Faults | Boundaries & DSLs | `09/09_-boundaries.md` |
-| Ch10 | Boundaries & DSLs | Async & Actors | `10/10_-async.md` |
-| Ch11 | Async & Actors | Configuration | `11/11_-configuration.md` |
-| Ch12 | Configuration | Technical Debt | `12/12_-debt.md` |
-| Ch13 | Technical Debt | Optimization | `13/13_-optimization.md` |
-| Ch14 | Optimization | Toolchain | `14/14_-toolchain.md` |
-| Ch15 | Toolchain | Package Management | `15/15_-packages.md` |
-| Ch16 | Package Management | **DOES NOT EXIST** | — |
+**Resolution:** Applied option (B) — Updated [README.md](README.md) to reflect actual chapter structure:
 
-**Impact:** Anyone navigating via the README will find mismatched content. The promised "Pattern Matching" chapter (Ch08) does not exist as a standalone chapter.
+| Chapter | Title | File |
+|---------|-------|------|
+| Ch07 | Functions | `07/07_-functions.md` |
+| Ch08 | Errors & Faults | `08/08_-errors-and-faults.md` |
+| Ch09 | Boundaries & DSLs | `09/09_-boundaries.md` |
+| Ch10 | Async & Actors | `10/10_-async.md` |
+| Ch11 | Configuration | `11/11_-configuration.md` |
+| Ch12 | Technical Debt | `12/12_-debt.md` |
+| Ch13 | Optimization | `13/13_-optimization.md` |
+| Ch14 | Toolchain | `14/14_-toolchain.md` |
+| Ch15 | Package Management | `15/15_-packages.md` |
+| Ch16 | Modules & Visibility | `16/16_-modules.md` *(new stub)* |
 
-**Recommendation:** Either:
-- (A) Renumber all chapters 08+ to match README expectations, or
-- (B) Update README to reflect actual chapter structure
-
----
-
-### 2. Broken Cross-References (CRITICAL)
-
-The README links to root-level appendix files that don't exist:
-
-| README Link | Status |
-|-------------|--------|
-| `appendix-a-grammar.md` | Does not exist |
-| `appendix-b-decisions.md` | Does not exist |
-| `appendix-c-history.md` | Does not exist |
-| `appendix-d-faq.md` | Does not exist |
-| `appendix-e-language-comparison.md` | Does not exist |
-
-**Actual locations:**
-- `appendix/A/A_-grammar.md`
-- `appendix/B/B_-decisions.md`
-- `appendix/C/C_-history.md`
-- `appendix/D/D_-faq.md`
-- `appendix/E/E_-language-comparison.md`
-
-Additionally, many inter-chapter navigation links are broken:
-- [07_08-overloading-summary.md:88](07/07_08-overloading-summary.md#L88) links to `../08/08-pattern-matching.md` (doesn't exist)
-- [13/13_05-summary.md:49](13/13_05-summary.md#L49) links to `../14/15-toolchain.md` (wrong path)
-- [10/10_08-summary.md:40](10/10_08-summary.md#L40) links to `../11/12-configuration.md` (wrong path)
+**Note:** Pattern matching is covered comprehensively in Ch06 (Control Flow), not as a separate chapter.
 
 ---
 
-### 3. Internal Section Numbering Drift (MODERATE)
+### 2. Broken Cross-References — RESOLVED
 
-Multiple chapter index files use incorrect section numbers:
+**Original Problem:** README linked to non-existent root-level appendix files; inter-chapter navigation links were broken.
 
-| File | Section Labels | Should Be |
-|------|----------------|-----------|
-| [13_-optimization.md](13/13_-optimization.md) | "14.1 Explicitness", "14.2 Trapdoors" | 13.1, 13.2 |
-| [12_-debt.md](12/12_-debt.md) | "13.3-13.4 Annotations" | 12.x |
-| [15_-packages.md](15/15_-packages.md) | "16.3 Blessed", "16.4-16.5 Capabilities" | 15.x |
-| [11_-configuration.md](11/11_-configuration.md) | "12.7-12.8 Visibility" | 11.x |
-
-This suggests the chapters were renumbered at some point but the internal section references weren't updated.
+**Resolution:**
+- Updated all README appendix links to correct paths (`appendix/X/X_-*.md`)
+- Added new appendices F, G, H to README
+- Fixed all broken inter-chapter navigation links in:
+  - `07/07_-functions.md`, `07/07_08-overloading-summary.md`
+  - `06/06_-control-flow.md`, `06/06_06-summary.md`
+  - `10/10_-async.md`, `10/10_08-summary.md`
+  - `11/11_06-named-configs-summary.md`
+  - `12/12_04-planning-summary.md`
+  - `13/13_05-summary.md`
+  - `14/14_-toolchain.md`, `14/14_04-build-lsp-summary.md`
+  - `15/15_-packages.md`
+  - `appendix/A/A_-grammar.md`, `appendix/A/A_02-precedence-misc.md`
 
 ---
 
-### 4. Duplicate/Redundant Files (MINOR)
+### 3. Internal Section Numbering Drift — RESOLVED
 
-Two chapters have duplicate overview files with different naming conventions:
+**Original Problem:** Chapter index files used incorrect section numbers (off by one).
 
-| Directory | Files |
-|-----------|-------|
-| `06/` | `06-control-flow.md` AND `06_-control-flow.md` |
-| `08/` | `08-errors-and-faults.md` AND `08_-errors-and-faults.md` |
+**Resolution:** Corrected section numbering in:
+- `10/10_-async.md` — Changed "11.x" → "10.x"
+- `11/11_-configuration.md` — Changed "12.x" → "11.x"
+- `12/12_-debt.md` — Changed "13.x" → "12.x"
+- `13/13_-optimization.md` — Changed "14.x" → "13.x"
+- `15/15_-packages.md` — Changed "16.x" → "15.x"
 
-**Recommendation:** Keep the underscore convention (`NN_-name.md`) for consistency and remove duplicates.
+---
+
+### 4. Duplicate/Redundant Files — RESOLVED
+
+**Original Problem:** Two chapters had duplicate overview files with different naming conventions.
+
+**Resolution:** Moved legacy single-file versions to `obsolete/`:
+- `06/06-control-flow.md` → `obsolete/06-control-flow.md`
+- `08/08-errors-and-faults.md` → `obsolete/08-errors-and-faults.md`
+
+The underscore convention (`NN_-name.md`) is now consistent across all chapters.
 
 ---
 
@@ -132,24 +122,26 @@ Two chapters have duplicate overview files with different naming conventions:
 
 | Topic | Status | Notes |
 |-------|--------|-------|
-| **Module System** | Not started | No import/export/namespace syntax defined |
-| **Visibility Modifiers** | Not started | `pub`? Module-private? Not specified |
-| **Standard Library** | Not started | What types/functions are built-in? |
-| **Memory Model** | Minimal | WASM GC mentioned but no details |
-| **Macros** | Not started | Mentioned as "explore" in README |
-| **Pattern Matching (dedicated)** | Missing | Covered in Ch06 but README promises standalone chapter |
+| **Module System** | Stub created | [Ch16](16/16_-modules.md) — needs content |
+| **Visibility Modifiers** | Stub created | [Ch16](16/16_03-visibility.md) — needs content |
+| **Standard Library** | Stub created | [Appendix F](appendix/F/F_-stdlib.md) — needs content |
+| **Memory Model** | Stub created | [Appendix G](appendix/G/G_-memory.md) — needs content |
+| **Macros** | Stub created | [Appendix H](appendix/H/H_-macros.md) — exploration status |
+| **Pattern Matching (dedicated)** | N/A | Covered comprehensively in Ch06; README updated |
 | **Generics (formal)** | Incomplete | Examples exist but no formal spec |
 
-### Stale Open Questions
+### Open Questions Status — UPDATED
 
-The README lists "String Interpolation" as needing spec, but it IS specified in [appendix/A/A_02-precedence-misc.md:24-34](appendix/A/A_02-precedence-misc.md#L24-L34):
+The README open questions have been updated to reflect actual coverage:
 
-```hindsight
-let name = "Alice";
-let greeting = "Hello, {name}!";  // "Hello, Alice!"
-```
-
-**Recommendation:** Update README open questions to reflect actual coverage.
+| Topic | Old Status | Current Status |
+|-------|------------|----------------|
+| String Interpolation | Needs spec | Specified in [Appendix A](appendix/A/A_02-precedence-misc.md) |
+| Modules/Imports | Not started | Stub created ([Ch16](16/16_-modules.md)) |
+| Standard Library | Not started | Stub created ([Appendix F](appendix/F/F_-stdlib.md)) |
+| Memory Model | Not started | Stub created ([Appendix G](appendix/G/G_-memory.md)) |
+| Visibility/Access | Not started | Stub created ([Ch16](16/16_03-visibility.md)) |
+| Macros | Explore | Stub created ([Appendix H](appendix/H/H_-macros.md)) |
 
 ---
 
@@ -167,17 +159,17 @@ let greeting = "Hello, {name}!";  // "Hello, Alice!"
 
 5. **Enterprise Focus is Consistent** - The target domain (enterprise web development) shapes appropriate design choices throughout.
 
-### Gaps
+### Gaps (Partially Addressed)
 
-1. **No Pattern Matching Chapter** - Pattern matching is central to the language but spread across Ch04 (types), Ch06 (control flow), and Ch08 (errors). A dedicated chapter would consolidate this.
+1. **Pattern Matching** - Now clarified: covered comprehensively in Ch06 (Control Flow), not a separate chapter. README updated.
 
-2. **Module System Undefined** - For enterprise software, module organization is critical. How code is structured, what's public/private, how dependencies are declared - none of this is specified.
+2. **Module System** - Stub created ([Ch16](16/16_-modules.md)) with structure for imports, exports, visibility, namespacing. Needs content.
 
-3. **Standard Library Undefined** - What's built-in vs. what requires imports? What's in the "Blessed Collection"?
+3. **Standard Library** - Stub created ([Appendix F](appendix/F/F_-stdlib.md)) with sections for primitives, collections, core types, functions. Needs content.
 
-4. **Interop Undefined** - How does Hindsight code call JavaScript? WASM imports/exports?
+4. **Interop Undefined** - Still needs specification. How does Hindsight code call JavaScript? WASM imports/exports?
 
-5. **Testing Undefined** - For a language targeting enterprise, testing patterns and built-in support aren't mentioned.
+5. **Testing Undefined** - Still needs specification. For a language targeting enterprise, testing patterns and built-in support aren't mentioned.
 
 ---
 
@@ -213,55 +205,60 @@ One issue: "panic" vs "fault" terminology varies. Ch08 uses both but the distinc
 
 ## Recommendations
 
-### Immediate (Fix Before Any New Work)
+### Immediate — COMPLETED
 
-1. **Reconcile README with actual chapter structure** - Either renumber chapters or update README
-2. **Fix all broken links** - Both README and inter-chapter navigation
-3. **Remove duplicate files** - Standardize on underscore convention
-4. **Fix internal section numbers** - All chapters should use correct chapter numbers
+1. ~~Reconcile README with actual chapter structure~~ — Done
+2. ~~Fix all broken links~~ — Done
+3. ~~Remove duplicate files~~ — Done (moved to obsolete/)
+4. ~~Fix internal section numbers~~ — Done
 
 ### Short-term (Next Revision)
 
-1. **Add module system specification** - Critical for a usable language
-2. **Add visibility/access specification** - Required for module system
-3. **Update README open questions** - Remove items that are actually covered
-4. **Create Pattern Matching chapter** - Or clarify that Ch06 covers it comprehensively
+1. **Fill in module system stub** - [Ch16](16/16_-modules.md) has structure, needs content
+2. **Fill in standard library stub** - [Appendix F](appendix/F/F_-stdlib.md) has structure, needs content
+3. **Fill in memory model stub** - [Appendix G](appendix/G/G_-memory.md) has structure, needs content
+4. **Decide on macros** - [Appendix H](appendix/H/H_-macros.md) explores options
 
 ### Long-term (Future Revisions)
 
-1. **Standard library specification**
-2. **Interop specification (WASM/JS)**
-3. **Testing framework/patterns**
-4. **Memory model details**
-5. **Full EBNF grammar validation** - Current grammar is incomplete
+1. **Interop specification (WASM/JS)** - How to call JavaScript, export to JS
+2. **Testing framework/patterns** - Built-in testing support
+3. **Full EBNF grammar validation** - Current grammar is incomplete
+4. **Generics formal specification** - Examples exist, need formal syntax
 
 ---
 
 ## Statistics
 
-| Metric | Value |
-|--------|-------|
-| Total files | 162 |
-| Total lines | ~16,136 |
-| Chapters | 16 (00-15) |
-| Appendices | 5 (A-E) |
-| Obsolete files | 14 |
-| Broken README links | 17+ |
-| Section numbering errors | 4 chapters |
+| Metric | Before | After |
+|--------|--------|-------|
+| Total files | 162 | 178 (+16 stubs) |
+| Total lines | ~16,136 | ~17,000 |
+| Chapters | 15 (00-15) | 16 (00-16) |
+| Appendices | 5 (A-E) | 8 (A-H) |
+| Obsolete files | 14 | 16 |
+| Broken README links | 17+ | 0 |
+| Section numbering errors | 5 chapters | 0 |
 
 ---
 
 ## Conclusion
 
-The Hindsight specification contains excellent content: a coherent philosophy, well-reasoned design decisions, and thorough exploration of most language features. However, **the document structure has diverged from its index**, creating a confusing navigation experience.
+The Hindsight specification contains excellent content: a coherent philosophy, well-reasoned design decisions, and thorough exploration of most language features.
 
-The content quality is high. The organizational quality requires immediate attention.
+**Structural issues have been resolved:**
+- README now accurately reflects chapter structure
+- All navigation links work correctly
+- Section numbering is consistent
+- Duplicate files archived
 
-**Priority order:**
-1. Fix structural issues (links, numbering, README alignment)
-2. Add missing critical specs (modules, visibility)
-3. Continue specification work on remaining open questions
+**Next priorities:**
+1. Fill in stub content (Ch16, Appendices F-H)
+2. Add interop and testing specifications
+3. Formalize generics syntax
+
+The specification is now navigable and ready for continued development.
 
 ---
 
-*Report generated December 2025*
+*Report generated December 2025 | Updated with resolutions December 2025*
