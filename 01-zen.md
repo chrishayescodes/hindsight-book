@@ -74,17 +74,17 @@ Each line encodes a design decision. The chapters that follow explore what each 
 | Principle | Chapter |
 |-----------|---------|
 | Names mean something | [Chapter 4: Types](04-types.md) |
-| The direct path forces education | [Chapter 2: Philosophy](02-philosophy.md) |
+| The direct path forces education | [Chapter 2: Philosophy](02_-philosophy.md) |
 | If it can fail, the type says so | [Chapter 9: Errors & Faults](09-errors-and-faults.md) |
-| Constraints over freedom | [Chapter 2: Philosophy](02-philosophy.md) |
-| Abstractions elevate, not obscure | [Chapter 2: Philosophy](02-philosophy.md) |
+| Constraints over freedom | [Chapter 2: Philosophy](02_-philosophy.md) |
+| Abstractions elevate, not obscure | [Chapter 2: Philosophy](02_-philosophy.md) |
 | Plan for failure | [Chapter 9: Errors & Faults](09-errors-and-faults.md) |
 | Escape hatches exist | [Chapter 13: Technical Debt](13-debt.md) |
-| Simple, not easy | [Chapter 2: Philosophy](02-philosophy.md) |
-| Enterprise is different | [Chapter 2: Philosophy](02-philosophy.md) |
-| The book before the language | [Chapter 2: Philosophy](02-philosophy.md) |
+| Simple, not easy | [Chapter 2: Philosophy](02_-philosophy.md) |
+| Enterprise is different | [Chapter 2: Philosophy](02_-philosophy.md) |
+| The book before the language | [Chapter 2: Philosophy](02_-philosophy.md) |
 | Constraints enable optimization | [Chapter 14: Optimization](14-optimization.md) |
 
 ---
 
-[← Preface](00-preface.md) | [Next: Chapter 2 - Design Philosophy →](02-philosophy.md)
+[← Preface](00-preface.md) | [Next: Chapter 2 - Design Philosophy →](02_-philosophy.md)

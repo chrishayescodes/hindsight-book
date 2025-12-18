@@ -227,4 +227,4 @@ Constants must be:
 
 ---
 
-[← Chapter 2: Philosophy](02-philosophy.md) | [Chapter 4: Type System →](04-types.md)
+[← Chapter 2: Philosophy](02_-philosophy.md) | [Chapter 4: Type System →](04-types.md)

@@ -298,4 +298,4 @@ actor Account(id: AccountId) {
 
 ---
 
-[← Chapter 10: Boundaries](10-boundaries.md) | [Chapter 12: Configuration →](12-configuration.md)
+[← Chapter 10: Boundaries](10_-boundaries.md) | [Chapter 12: Configuration →](12-configuration.md)

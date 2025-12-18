@@ -25,7 +25,7 @@ Why Hindsight exists, the philosophy behind it, and how to read this book.
 | Chapter | Title | Description |
 |---------|-------|-------------|
 | [01](01-zen.md) | The Zen of Hindsight | Core principles in verse form |
-| [02](02-philosophy.md) | Design Philosophy | Why decisions are made |
+| [02](02_-philosophy.md) | Design Philosophy | Why decisions are made |
 
 ### Part II: Language Fundamentals
 
@@ -43,7 +43,7 @@ Why Hindsight exists, the philosophy behind it, and how to read this book.
 | Chapter | Title | Description |
 |---------|-------|-------------|
 | [09](09-errors-and-faults.md) | Errors & Faults | Error handling, fault layers, uncertainty |
-| [10](10-boundaries.md) | Boundaries & DSLs | Protocol boundaries, failure modes |
+| [10](10_-boundaries.md) | Boundaries & DSLs | Protocol boundaries, failure modes |
 | [11](11-async.md) | Async & Actors | State machines, actors, messages |
 | [12](12-configuration.md) | Configuration | Progressive disclosure, defaults |
 | [13](13-debt.md) | Technical Debt | Escape hatches, tracking, visibility |

@@ -402,4 +402,4 @@ Process death can't be typed. But it can be designed for.
 
 ---
 
-[← Chapter 8: Pattern Matching](08-pattern-matching.md) | [Chapter 10: Boundaries & DSLs →](10-boundaries.md)
+[← Chapter 8: Pattern Matching](08-pattern-matching.md) | [Chapter 10: Boundaries & DSLs →](10_-boundaries.md)
