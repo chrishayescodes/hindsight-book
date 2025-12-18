@@ -13,6 +13,22 @@ A V2 means the V1 shipped with something that didn't work out. Hindsight's bet i
 
 This is what the book-first approach is for. Every decision documented. Every edge case considered. Every objection addressed before a single line of compiler code gets written. The cost of changing a design document is measured in hours. The cost of changing a shipped language is measured in decades of backward compatibility.
 
+### Sidebar: Your Bug Is Someone's Feature
+
+Shipped code is rigid in ways that new code isn't. Not because of technical constraints—refactoring is well-understood. The rigidity is social.
+
+Once code ships, users adapt to it. They build workflows around its behaviors. They write scripts that depend on its output format. They develop muscle memory for its quirks. What you see as a bug, they see as the thing that makes their Tuesday report work.
+
+This is sometimes called Hyrum's Law: *With a sufficient number of users of an API, it does not matter what you promise in the contract—all observable behaviors of your system will be depended on by somebody.*
+
+JavaScript's type coercion rules are the canonical example. `[] + []` produces `""`. `[] + {}` produces `"[object Object]"`. `{} + []` produces `0`. These aren't bugs—they're the documented behavior of the language. And somewhere, someone's production system depends on exactly this behavior.
+
+Languages can't remove these quirks because removal breaks real code. They can only add new options, deprecate old ones, and watch the complexity accumulate. TypeScript doesn't remove JavaScript's type coercion—it adds a parallel type system that warns about it. The original behavior remains, forever.
+
+This is why "V2 will fix it" is a trap. V2 either breaks backward compatibility (breaking users) or maintains it (keeping the mistakes). There is no third option.
+
+The only way to avoid shipping bugs-that-become-features is to not ship bugs. Which means thinking harder before shipping. Which is why Hindsight writes the book first.
+
 ### Scoped Expertise
 
 Hindsight doesn't claim omniscience. It provides types like `USPostalAddress` because postal systems are well-documented. It doesn't provide medical codes, financial instruments, or aviation standards. Those require domain experts.

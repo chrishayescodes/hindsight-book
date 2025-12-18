@@ -64,6 +64,7 @@ Why Hindsight exists, the philosophy behind it, and how to read this book.
 | [B](appendix-b-decisions.md) | Design Decisions | Decision log with rationale |
 | [C](appendix-c-history.md) | Historical Pain Points | What other languages have taught |
 | [D](appendix-d-faq.md) | FAQ | Frequently asked questions |
+| [E](appendix-e-language-comparison.md) | Language Comparison | F#, Go, Rust — what's borrowed, what's novel |
 
 ---
 
